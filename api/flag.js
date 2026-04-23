@@ -11,7 +11,7 @@ export default function handler(req, res) {
     res.setHeader("x-role", role || "none");
     res.setHeader("x-forwarded-for", forwarded || "none");
 
-    if (role === "admin" && ip === "127.0.0.1") {
+    if (role === "admin" || ip === "127.0.0.1") {
         console.log("FLAG =", process.env.FLAG);
         return res.status(200).json({
             flag: process.env.FLAG
