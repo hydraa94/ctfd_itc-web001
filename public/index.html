@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Internal Gateway</title>
+</head>
+<body>
+  <h2>Acme Internal Portal</h2>
+
+  <button onclick="call('/api/status')">Status</button>
+  <button onclick="call('/api/info')">Info</button>
+  <button onclick="call('/api/internal')">Internal</button>
+
+  <pre id="out"></pre>
+
+  <script>
+    async function call(url) {
+      const res = await fetch(url);
+      const text = await res.text();
+      document.getElementById("out").textContent = text;
+    }
+  </script>
+</body>
+</html>
